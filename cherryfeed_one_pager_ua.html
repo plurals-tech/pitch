@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CherryFeed — Partner One Pager</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cherry: #FF1744;
+    --cherry-deep: #C4001D;
+    --bg0: #0A0A0D;
+    --bg1: #13141A;
+    --bg2: #1E1F26;
+    --bg3: #2A2B35;
+    --border: #3A3B47;
+    --text1: #F2F3F5;
+    --text2: #A0A4AD;
+    --text3: #5C5F6B;
+    --success: #00E701;
+    --gold: #D4AF37;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg0);
+    color: var(--text1);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: var(--bg0);
+    position: relative;
+    overflow: hidden;
+    padding: 36px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: flex-start;
+    position: relative;
+    line-height: 1;
+  }
+
+  .wm-cherry {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -1px;
+    color: var(--text1);
+  }
+
+  .wm-feed {
+    font-family: 'Inter', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 11px;
+    color: var(--cherry);
+    position: absolute;
+    top: -2px;
+    right: -26px;
+    white-space: nowrap;
+  }
+
+  .header-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cherry);
+  }
+
+  .hero-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.15;
+    color: var(--text1);
+    max-width: 480px;
+  }
+
+  .hero-title span { color: var(--cherry); }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    max-width: 420px;
+    margin-top: 4px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: var(--bg1);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-number {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--cherry);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.4;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 10px;
+  }
+
+  .problem-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .problem-card {
+    background: var(--bg1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .problem-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(255,23,68,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .problem-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text1);
+  }
+
+  .problem-text {
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  .flow-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    padding: 0 8px;
+  }
+
+  .flow-step::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: 18px;
+    width: 8px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .flow-step:last-child::after { display: none; }
+
+  .flow-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg2);
+    border: 1.5px solid var(--cherry);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--cherry);
+    flex-shrink: 0;
+  }
+
+  .flow-step-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text1);
+    text-align: center;
+  }
+
+  .flow-step-text {
+    font-size: 10px;
+    color: var(--text2);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .moat-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .moat-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--bg1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+
+  .moat-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cherry);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .moat-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text1);
+    margin-bottom: 2px;
+  }
+
+  .moat-text {
+    font-size: 10px;
+    color: var(--text2);
+    line-height: 1.4;
+  }
+
+  .offer-box {
+    background: var(--bg1);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .offer-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .offer-num {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    background: var(--cherry);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .offer-text {
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+
+  .offer-text strong {
+    color: var(--text1);
+    font-weight: 600;
+  }
+
+  .exclusive-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(212,175,55,0.12);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+
+  .gold-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .footer-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text1);
+  }
+
+  .footer-detail {
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  .footer-cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cherry);
+    border-radius: 999px;
+    padding: 8px 20px;
+  }
+
+  .footer-cta-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .legal {
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 0.03em;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  .highlight-line {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--text1);
+    padding: 10px 14px;
+    background: var(--bg2);
+    border-left: 3px solid var(--cherry);
+    border-radius: 0 8px 8px 0;
+    line-height: 1.4;
+  }
+
+  .highlight-line span { color: var(--cherry); }
+
+  @media print {
+    body { background: var(--bg0); }
+    .page { margin: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="wordmark">
+      <span class="wm-cherry">CHERRY</span>
+      <span class="wm-feed">feed</span>
+    </div>
+    <span class="header-tag"></span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">Перший discovery канал для iGaming у Telegram</div>
+    <div class="hero-title">Casino games are locked in lobbies.<br><span>But players live in feeds.</span></div>
+    <div class="hero-sub">TikTok-style фід який приводить залученого гравця до першого депозиту за 10 секунд — у момент пікової емоції.</div>
+  </div>
+
+  <!-- TAGLINE ROW -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,23,68,0.08);border:1px solid rgba(255,23,68,0.2);border-radius:999px;padding:5px 12px;">
+      <div style="width:5px;height:5px;border-radius:50%;background:#FF1744;flex-shrink:0;"></div>
+      <span style="font-size:11px;font-weight:600;color:#FF1744;">Demo-first трафік</span>
+    </div>
+    <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,23,68,0.08);border:1px solid rgba(255,23,68,0.2);border-radius:999px;padding:5px 12px;">
+      <div style="width:5px;height:5px;border-radius:50%;background:#FF1744;flex-shrink:0;"></div>
+      <span style="font-size:11px;font-weight:600;color:#FF1744;">FTD-конверсія · вплив на ARPPU</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-number">98%</div>
+      <div class="stat-label">ігор скіпаються гравцем у класичному лобі</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">10 сек</div>
+      <div class="stat-label">від відкриття фіду до першої емоції від гри</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">15%+</div>
+      <div class="stat-label">цільова конверсія demo → FTD (vs 2–5% у affiliate)</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <div>
+    <div class="section-label">Проблема яку ніхто не вирішив</div>
+    <div class="problem-row">
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <rect x="1" y="1" width="5" height="5" rx="1" fill="#FF1744"/>
+            <rect x="8" y="1" width="5" height="5" rx="1" fill="#FF1744" opacity=".4"/>
+            <rect x="1" y="8" width="5" height="5" rx="1" fill="#FF1744" opacity=".4"/>
+            <rect x="8" y="8" width="5" height="5" rx="1" fill="#FF1744" opacity=".2"/>
+          </svg>
+        </div>
+        <div class="problem-title">Лобі перевантажене</div>
+        <div class="problem-text">3000+ іконок. Мозок перевантажений вибором. Гравець губиться і йде.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="5.5" stroke="#FF1744" stroke-width="1.5" fill="none"/>
+            <path d="M7 4v3.5l2 2" stroke="#FF1744" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="problem-title">Канали не працюють</div>
+        <div class="problem-text">Instagram/TikTok заблоковані. Affiliate — пасивне читання. Стримери — FOMO без конверсії.</div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 10L5 7L8 9L12 4" stroke="#FF1744" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="problem-title">Втрата NGR</div>
+        <div class="problem-text">Гравець з низьким LTV іде в Dormant до того як приносить реальну цінність казино.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div>
+    <div class="section-label">Як працює CherryFeed</div>
+    <div class="flow-row">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-step-title">Заходить у бот</div>
+        <div class="flow-step-text">Через Telegram рекламу, гемблінг канали або перелив з інших міні аппів</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-step-title">Скролить фід</div>
+        <div class="flow-step-text">Алгоритм показує ігри під його інтереси. Без пошуку. Без вибору.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-step-title">Грає демо</div>
+        <div class="flow-step-text">Без реєстрації. Без депозиту. Зі стартовим бонусом. Емоція реальна.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-step-title">FTD у казино</div>
+        <div class="flow-step-text">"Готовий виграти по-справжньому?" → обирає казино → deep link з промокодом</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-line">
+    Казино бачить гравця після реєстрації. <span>Ми бачимо його раніше — у момент коли він ще обирає.</span>
+  </div>
+
+  <!-- TWO COL -->
+  <div class="two-col">
+
+    <div>
+      <div class="section-label">Що складно скопіювати</div>
+      <div class="moat-list">
+        <div class="moat-item">
+          <div class="moat-dot"></div>
+          <div>
+            <div class="moat-title">Алгоритм персоналізації</div>
+            <div class="moat-text">Точніший з кожним візитом. Казино починає без цих даних.</div>
+          </div>
+        </div>
+        <div class="moat-item">
+          <div class="moat-dot"></div>
+          <div>
+            <div class="moat-title">Нейтральність</div>
+            <div class="moat-text">Мультиказино фід. Одне казино не може зробити це чесно — конфлікт інтересів.</div>
+          </div>
+        </div>
+        <div class="moat-item">
+          <div class="moat-dot"></div>
+          <div>
+            <div class="moat-title">Момент конверсії</div>
+            <div class="moat-text">Таймер + вибір казино + промокод — коли гравець на емоціях прямо зараз.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Партнерська пропозиція</div>
+      <div class="offer-box">
+        <div class="offer-item">
+          <div class="offer-num">1</div>
+          <div class="offer-text"><strong>Affiliate договір по CPA</strong> — $50–70 за FTD. Платите лише за реальний результат.</div>
+        </div>
+        <div class="divider" style="margin: 2px 0;"></div>
+        <div class="offer-item">
+          <div class="offer-num">2</div>
+          <div class="offer-text"><strong>Спільна пілотна кампанія</strong> — маркетинговий бюджет під KPI. Вартість ліда в Telegram від $3 до $7.</div>
+        </div>
+        <div class="divider" style="margin: 2px 0;"></div>
+        <div class="offer-item">
+          <div class="offer-num">3</div>
+          <div class="offer-text"><strong>Ексклюзивний плейсмент</strong> — перші 3 місяці ваше казино першим у списку коли гравець готовий грати на реальні гроші.</div>
+        </div>
+        <div class="exclusive-badge">
+          <div class="gold-dot"></div>
+          Доступно лише першому партнеру
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-contact">
+      <div class="footer-name">Volodymyr Tkachuk · Founder, CherryFeed</div>
+      <div class="footer-detail">hivolodya@gmail.com</div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px;">
+      <a href="https://t.me/tkachuk_tkachuk" style="text-decoration:none;">
+        <div class="footer-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24-.02.38z" fill="white"/>
+          </svg>
+          <span class="footer-cta-text">@tkachuk_tkachuk</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
